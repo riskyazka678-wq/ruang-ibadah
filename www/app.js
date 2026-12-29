@@ -65,7 +65,18 @@ document.getElementById("autoScrollBtn").addEventListener("click", (e) => {
 });
 renderSholawat();
 
-document.getElementById("liveChannels").innerHTML = CHANNELS.map((c) => `<div class="channel-item"><div><strong>${c.name}</strong><div class="pill-live">● SIAP DIBUKA</div></div><a class="btn-secondary" style="text-decoration:none;" href="${c.url}" target="_blank" rel="noopener">Buka</a></div>`).join("");
+const liveEl = document.getElementById("liveChannels");
+if (liveEl) {
+  liveEl.innerHTML = CHANNELS.map((c, i) => `<div class="channel-item"><div><strong>${c.name}</strong><div class="pill-live">● YOUTUBE LIVE</div></div><button type="button" class="btn-secondary live-open-btn" data-idx="${i}">Buka</button></div>`).join("");
+  liveEl.querySelectorAll(".live-open-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const ch = CHANNELS[Number(btn.dataset.idx)];
+      if (!ch) return;
+      const win = window.open(ch.url, "_blank", "noopener,noreferrer");
+      if (!win) window.location.href = ch.url;
+    });
+  });
+}
 
 const surahSel = document.getElementById("surahSelect");
 async function initQuran() {
