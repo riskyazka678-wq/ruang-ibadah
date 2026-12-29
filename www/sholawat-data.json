@@ -1,0 +1,33 @@
+{
+  "runningText": "Selamat datang di Ruang Ibadah Live • Sholawat Majelis Azzahir • Majelis Rasulullah SAW • Majelis Gandrung Nabi • Jaga sholat tepat waktu",
+  "majelis": [
+    {
+      "id": "azzahir",
+      "nama": "Majelis Azzahir",
+      "kota": "Pekalongan",
+      "tracks": [
+        { "judul": "Ya Robbi Bil Musthofa (Live)", "durasi": "06:12", "url": "" },
+        { "judul": "Sholawat Burdah Pilihan", "durasi": "08:45", "url": "" },
+        { "judul": "Assalamu'alaik Zainal Anbiya", "durasi": "05:30", "url": "" }
+      ]
+    },
+    {
+      "id": "rasulullah",
+      "nama": "Majelis Rasulullah SAW",
+      "kota": "Jakarta",
+      "tracks": [
+        { "judul": "Ya Hanana", "durasi": "07:05", "url": "" },
+        { "judul": "Qomarun Sidnan Nabi", "durasi": "04:58", "url": "" }
+      ]
+    },
+    {
+      "id": "gandrung-nabi",
+      "nama": "Majelis Gandrung Nabi",
+      "kota": "Pantura / Jateng",
+      "tracks": [
+        { "judul": "Rohmatun Lil'Alamin", "durasi": "05:44", "url": "" },
+        { "judul": "Sholawat Nahdliyah", "durasi": "04:20", "url": "" }
+      ]
+    }
+  ]
+}
