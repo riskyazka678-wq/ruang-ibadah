@@ -1,0 +1,10 @@
+{
+  "name": "Ruang Ibadah Live",
+  "short_name": "IbadahLive",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090e1a",
+  "theme_color": "#22d3ee",
+  "icons": []
+}

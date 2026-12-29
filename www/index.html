@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#22d3ee" />
+  <title>Ruang Ibadah Live</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="prayerLock" class="lock-overlay hidden" role="dialog" aria-modal="true">
+    <div class="lock-card">
+      <div class="badge">LIVE • WAKTU SHOLAT TIBA</div>
+      <h2 id="lockTitle">Masuk Waktu Sholat</h2>
+      <p class="muted">Jeda sejenak, ambil wudhu, dan tunaikan sholat.</p>
+      <div class="lock-actions">
+        <button id="playBeepBtn" class="btn-ghost" type="button">Nada Pengingat</button>
+        <button id="snoozeBtn" class="btn-secondary" type="button">Tunda 5 Menit</button>
+        <button id="donePrayBtn" class="btn-primary" type="button">Sudah Sholat & Catat</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div>
+      <div class="live-row"><span class="live-dot"></span><strong>LIVE</strong><span class="muted" id="clockInfo">--:--:--</span></div>
+      <h1>Ruang Ibadah Live</h1>
+      <p class="muted" id="countdownInfo">Menghitung sholat berikutnya...</p>
+    </div>
+    <div class="top-actions">
+      <button id="notifBtn" class="btn-ghost" type="button">Notif</button>
+      <button id="testLockBtn" class="btn-ghost" type="button">Tes Lock</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Menu Utama">
+    <button class="tab active" data-tab="sholat" type="button">Jadwal & Live</button>
+    <button class="tab" data-tab="quran" type="button">Al-Qur'an</button>
+    <button class="tab" data-tab="sholawat" type="button">Sholawat</button>
+    <button class="tab" data-tab="kiblat" type="button">Kiblat</button>
+    <button class="tab" data-tab="doa" type="button">Doa</button>
+    <button class="tab" data-tab="tasbih" type="button">Tasbih</button>
+    <button class="tab" data-tab="checklist" type="button">Mutabaah</button>
+    <button class="tab" data-tab="zakat" type="button">Zakat</button>
+  </nav>
+
+  <main class="container">
+    <section id="tab-sholat" class="panel active">
+      <div class="card">
+        <div class="row">
+          <input id="cityInput" value="Tegal" placeholder="Kota" />
+          <input id="countryInput" value="Indonesia" style="max-width:130px;" />
+          <button id="loadJadwalBtn" class="btn-primary" type="button">Muat</button>
+          <button id="gpsBtn" class="btn-secondary" type="button">GPS</button>
+        </div>
+        <p class="muted status-line" id="jadwalStatus">Siap memuat jadwal...</p>
+        <div id="jadwalGrid" class="jadwal-grid"></div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <h2>Kanal Live Publik</h2>
+        <div id="liveChannels" class="channel-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-quran" class="panel">
+      <div class="card">
+        <h2>Al-Qur'an Online</h2>
+        <div class="row">
+          <select id="surahSelect"></select>
+          <button id="loadSurahBtn" class="btn-primary" type="button">Buka Surah</button>
+        </div>
+        <div id="quranStatus" class="muted status-line">Pilih surah lalu tekan Buka Surah.</div>
+        <div id="ayatList"></div>
+      </div>
+    </section>
+    <section id="tab-sholawat" class="panel">
+      <div class="card">
+        <h2>Koleksi Sholawat & Maulid</h2>
+        <div class="row">
+          <select id="sholawatSelect"></select>
+          <button id="fontMinusBtn" class="btn-ghost" type="button">A-</button>
+          <button id="fontPlusBtn" class="btn-ghost" type="button">A+</button>
+          <button id="autoScrollBtn" class="btn-secondary" type="button">Auto-Scroll: OFF</button>
+        </div>
+        <div id="sholawatBox" class="sholawat-box" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <section id="tab-kiblat" class="panel">
+      <div class="card center">
+        <h2>Arah Kiblat</h2>
+        <p class="muted" id="qiblaInfo">Koordinat default: Tegal</p>
+        <div class="compass-wrap"><div class="compass"><div class="needle" id="qiblaNeedle">▲</div></div></div>
+        <div class="row center-row">
+          <button id="enableCompassBtn" class="btn-primary" type="button">Aktifkan Kompas</button>
+          <input id="manualHeading" type="number" min="0" max="359" placeholder="Simulasi 0-359°" style="max-width:180px;" />
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-doa" class="panel">
+      <div class="card">
+        <div class="row" style="margin-bottom:10px;">
+          <input id="doaSearch" placeholder="Cari doa..." />
+          <select id="doaCat" style="max-width:140px;">
+            <option value="all">Semua</option>
+            <option value="harian">Harian</option>
+            <option value="pagi">Pagi/Petang</option>
+            <option value="safar">Safar</option>
+          </select>
+        </div>
+        <div id="doaList"></div>
+      </div>
+    </section>
+
+    <section id="tab-tasbih" class="panel">
+      <div class="card center">
+        <div class="tasbih-count" id="tasbihCount">0</div>
+        <div class="row center-row">
+          <select id="tasbihPhrase">
+            <option value="Subhanallah">Subhanallah</option>
+            <option value="Alhamdulillah">Alhamdulillah</option>
+            <option value="Allahu Akbar">Allahu Akbar</option>
+            <option value="Astaghfirullah">Astaghfirullah</option>
+            <option value="Sholawat Nabi">Sholawat Nabi</option>
+          </select>
+          <select id="tasbihTarget">
+            <option value="33">33</option>
+            <option value="99">99</option>
+            <option value="100">100</option>
+          </select>
+          <button id="tasbihReset" class="btn-secondary" type="button">Reset</button>
+        </div>
+        <button id="tasbihPlus" class="btn-primary tasbih-big" type="button">+1 Dzikir</button>
+        <p class="muted" id="tasbihProgress">0 / 33</p>
+      </div>
+    </section>
+
+    <section id="tab-checklist" class="panel">
+      <div class="card">
+        <h2>Checklist Sholat Hari Ini</h2>
+        <div id="checklistBox" class="checklist-grid"></div>
+        <button id="resetChecklistBtn" class="btn-secondary" style="margin-top:12px;" type="button">Reset Hari Ini</button>
+      </div>
+    </section>
+
+    <section id="tab-zakat" class="panel">
+      <div class="card">
+        <h2>Kalkulator Zakat Maal & Fitrah</h2>
+        <label class="label" for="asetInput">Total Aset / Tabungan / Emas (Rp)</label>
+        <input id="asetInput" type="number" placeholder="100000000" />
+        <label class="label" for="nishabInput">Estimasi Nishab (Rp)</label>
+        <input id="nishabInput" type="number" value="85000000" />
+        <button id="hitungZakatBtn" class="btn-primary" style="margin-top:10px;" type="button">Hitung Maal</button>
+        <div id="zakatResult" class="result-box muted">Siap dihitung.</div>
+        <hr class="sep" />
+        <div class="row">
+          <input id="jiwaInput" type="number" min="1" value="1" />
+          <input id="tarifFitrahInput" type="number" min="1000" value="45000" />
+          <button id="hitungFitrahBtn" class="btn-secondary" type="button">Hitung Fitrah</button>
+        </div>
+        <div id="fitrahResult" class="result-box muted">Siap dihitung.</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
