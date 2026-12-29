@@ -1,10 +1,11 @@
 {
-  "runningText": "Selamat datang di Ruang Ibadah Live • Sholawat Majelis Azzahir • Majelis Rasulullah SAW • Majelis Gandrung Nabi • Jaga sholat tepat waktu",
+  "runningText": "Ruang Ibadah Live • Majelis Azzahir • Majelis Rasulullah SAW • Majelis Gandrung Nabi • Jaga sholat tepat waktu",
   "majelis": [
     {
       "id": "azzahir",
       "nama": "Majelis Azzahir",
       "kota": "Pekalongan",
+      "searchQuery": "majelis azzahir full album sholawat",
       "tracks": [
         { "judul": "Ya Robbi Bil Musthofa (Live)", "durasi": "06:12", "url": "" },
         { "judul": "Sholawat Burdah Pilihan", "durasi": "08:45", "url": "" },
@@ -15,6 +16,7 @@
       "id": "rasulullah",
       "nama": "Majelis Rasulullah SAW",
       "kota": "Jakarta",
+      "searchQuery": "majelis rasulullah saw full album sholawat",
       "tracks": [
         { "judul": "Ya Hanana", "durasi": "07:05", "url": "" },
         { "judul": "Qomarun Sidnan Nabi", "durasi": "04:58", "url": "" }
@@ -24,6 +26,7 @@
       "id": "gandrung-nabi",
       "nama": "Majelis Gandrung Nabi",
       "kota": "Pantura / Jateng",
+      "searchQuery": "majelis gandrung nabi full album sholawat",
       "tracks": [
         { "judul": "Rohmatun Lil'Alamin", "durasi": "05:44", "url": "" },
         { "judul": "Sholawat Nahdliyah", "durasi": "04:20", "url": "" }
