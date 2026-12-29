@@ -83,3 +83,24 @@ button {
   .row button { grid-column: span 1; }
   .jadwal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.lock-overlay {
+  backdrop-filter: blur(6px);
+}
+.lock-card {
+  text-align: center;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.lock-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+.lock-actions button {
+  width: 100%;
+}
+.live-row {
+  gap: 8px;
+  margin-bottom: 4px;
+}
