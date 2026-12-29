@@ -125,3 +125,57 @@ button {
 }
 .sholawat-box { margin-top: 10px; }
 .sholawat-meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; }
+
+/* Override akhir biar pasti menang atas style bawaan */
+.tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  padding: 6px !important;
+  border-radius: 999px !important;
+  overflow-x: auto !important;
+}
+.tabs .tab {
+  flex: 0 0 auto !important;
+  height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  font-size: 0.84rem !important;
+  line-height: 36px !important;
+}
+.tabs .tab.active {
+  background: var(--accent) !important;
+  color: var(--accent-ink) !important;
+  border-color: transparent !important;
+}
+#tab-sholat .row {
+  display: grid !important;
+  grid-template-columns: 1fr 110px auto auto !important;
+  gap: 8px !important;
+}
+#cityInput, #countryInput {
+  color: var(--text) !important;
+  background: var(--surface-2) !important;
+  opacity: 1 !important;
+}
+.jadwal-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+.jadwal-grid > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 12px 14px !important;
+  text-align: left !important;
+  font-weight: 700 !important;
+}
+@media (max-width: 520px) {
+  #tab-sholat .row {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
