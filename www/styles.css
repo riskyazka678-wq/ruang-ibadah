@@ -2,7 +2,7 @@
   --bg: #070d12;
   --surface: #0e1720;
   --surface-2: #14222f;
-  --border: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.1);
   --text: #eef4f8;
   --muted: #93a6b8;
   --accent: #10b981;
@@ -10,222 +10,76 @@
   --gold: #eab308;
   --radius: 16px;
 }
-
-* {
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 html, body {
-  margin: 0;
-  padding: 0;
+  margin: 0; padding: 0;
   background: radial-gradient(circle at top, #102533 0%, var(--bg) 58%);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
 }
-
-.app-shell {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 16px 14px 40px;
-}
-
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 0.86rem; }
+.container { max-width: 760px; margin: 0 auto; padding: 0 14px 48px; }
 .topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  max-width: 760px; margin: 14px auto 10px; padding: 14px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
 }
-
-.brand-title {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-}
-
-.countdown {
-  margin-top: 3px;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
+.topbar h1 { margin: 2px 0; font-size: 1.15rem; }
+.live-row { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .tabs {
-  display: flex;
-  gap: 8px;
-  margin: 12px 0 16px;
-  padding: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  max-width: 760px; margin: 0 auto 14px; padding: 6px;
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
 }
-
-.tabs::-webkit-scrollbar {
-  display: none;
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto; border: 0; background: transparent; color: var(--muted);
+  padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
 }
-
-.tab-btn {
-  flex: 0 0 auto;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  padding: 9px 14px;
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.tab-btn.active {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
+.tab.active { background: var(--accent); color: var(--accent-ink); }
+.panel { display: none; }
+.panel.active { display: block; }
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
 }
-
-.card-title {
-  margin: 0 0 12px;
-  font-size: 0.98rem;
-  font-weight: 700;
+.row { display: grid; grid-template-columns: 1fr 120px auto auto; gap: 8px; align-items: center; }
+input, select {
+  height: 42px; padding: 0 12px; border-radius: 12px; width: 100%; min-width: 0;
+  color: var(--text); background: var(--surface-2); border: 1px solid var(--border); font-size: 0.9rem;
 }
-
-.loc-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 8px;
-  align-items: center;
+button {
+  height: 42px; padding: 0 14px; border-radius: 12px; border: 0;
+  font-weight: 700; font-size: 0.88rem; cursor: pointer; white-space: nowrap;
 }
-
-.input, .btn {
-  height: 42px;
-  border-radius: 12px;
-  font-size: 0.9rem;
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.jadwal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.jadwal-grid > div, .slot {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px; text-align: center;
 }
-
-.input {
-  width: 100%;
-  min-width: 0;
-  padding: 0 12px;
-  color: var(--text);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+.sholawat-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+.sholawat-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 12px; background: var(--surface-2);
+  border: 1px solid var(--border); margin-top: 8px;
 }
-
-.btn {
-  border: 0;
-  padding: 0 14px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
+.lock-overlay {
+  position: fixed; inset: 0; z-index: 99; display: grid; place-items: center;
+  background: rgba(4, 10, 15, 0.85); padding: 16px;
 }
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
+.lock-card {
+  max-width: 420px; width: 100%; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
 }
-
-.btn-ghost {
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-
-.status-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 12px 0;
-}
-
-.badge-offline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--gold);
-  background: rgba(234, 179, 8, 0.12);
-  border: 1px solid rgba(234, 179, 8, 0.3);
-}
-
-.prayer-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.prayer-tile {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 12px 10px;
-  text-align: center;
-}
-
-.prayer-tile.next {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
-}
-
-.prayer-name {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.prayer-time {
-  margin-top: 4px;
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #34d399;
-  font-variant-numeric: tabular-nums;
-}
-
-.track-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.track-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-}
-
-.track-title {
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-@media (max-width: 540px) {
-  .loc-form {
-    grid-template-columns: 1fr 1fr;
-  }
-  .loc-form .btn-primary {
-    grid-column: 1 / -1;
-  }
-  .prayer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.lock-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+@media (max-width: 560px) {
+  .row { grid-template-columns: 1fr 1fr; }
+  .row button { grid-column: span 1; }
+  .jadwal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
